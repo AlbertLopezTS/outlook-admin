@@ -1,0 +1,38 @@
+{
+  "src/leer_outlook.ps1": {
+    "mtime": 1796380694.5285618,
+    "seen": 1796380859.2139142,
+    "ast_hash": "b37f628bd8ae6e17b01fbee66d160beb",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1796371331.5129735,
+    "seen": 1796376657.8264756,
+    "ast_hash": "b66809bd567473d396957f5175181c8a",
+    "semantic_hash": ""
+  },
+  "docs/ANALISIS_FUNCIONAL_TECNICO.md": {
+    "mtime": 1796371527.880816,
+    "seen": 1796376657.826477,
+    "ast_hash": "003283887be11be51b5d512c1fcc3224",
+    "semantic_hash": ""
+  },
+  "src/listar_carpetas.ps1": {
+    "mtime": 1796380384.3653603,
+    "seen": 1796380859.213919,
+    "ast_hash": "b2ad515ad992f4aea23cd02a5d7a08be",
+    "semantic_hash": ""
+  },
+  "src/servidor.py": {
+    "mtime": 1796379969.7052546,
+    "seen": 1796380859.213921,
+    "ast_hash": "d3a317b8bf6bfa95a802d852cbabc6e5",
+    "semantic_hash": ""
+  },
+  "web/index.html": {
+    "mtime": 1796380700.4676428,
+    "seen": 1796380859.2139285,
+    "ast_hash": "276b9798c7d99afe56edad609f88fd9e",
+    "semantic_hash": ""
+  }
+}

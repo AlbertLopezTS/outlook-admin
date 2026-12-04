@@ -1,0 +1,6 @@
+# Datos extraidos del correo: nunca al repositorio
+data/
+*.pst
+*.ost
+.env
+graphify-out/cache/
