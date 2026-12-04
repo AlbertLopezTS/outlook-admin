@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "web/index.html": {
-    "mtime": 1796381482.7412438,
-    "seen": 1796381784.9877234,
-    "ast_hash": "8ca49e22bedda9b56b1785f3929e37fd",
+    "mtime": 1796382036.7410173,
+    "seen": 1796382077.7546887,
+    "ast_hash": "2ec4456b39c6aefb7ecd54981c5a33b4",
     "semantic_hash": ""
   },
   "src/iniciar.ps1": {
@@ -45,6 +45,12 @@
     "mtime": 1796381521.583067,
     "seen": 1796381784.9877174,
     "ast_hash": "9c2f7fc119cb3c8050b7e98188913905",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1796381794.1838124,
+    "seen": 1796382077.7546868,
+    "ast_hash": "f30daae1a4a276616a03b155b698bd6b",
     "semantic_hash": ""
   }
 }

@@ -1,7 +1,9 @@
 """FinanceFlow - servidor local (solo 127.0.0.1, libreria estandar, sin dependencias).
 
-Sirve la pantalla (web/index.html), guarda la configuracion y lanza los scripts de Outlook
-(COM, SOLO LECTURA). No existe ningun endpoint que modifique el buzon.
+Sirve la pantalla (web/index.html), guarda la configuracion y lanza los scripts de Outlook (COM).
+Lectura por defecto. La unica escritura es mover correos a otra carpeta (POST /api/mover o tras cada
+lectura si mover_auto): exige "modo_escritura" activado por el usuario, nunca borra ni envia, y deja
+registro en data/auditoria.log.
 
 Uso:  python src/servidor.py [--puerto 8765]
 """
@@ -28,6 +30,8 @@ CONFIG_DEFECTO = {
     "dias": 90,
     "umbral_antiguo": 14,
     "intervalo_min": 60,  # lectura automatica cada N min; 0 = solo manual
+    "modo_escritura": False,  # permite que las reglas 'mover' muevan correos (desactivado por defecto)
+    "mover_auto": False,  # mueve solos tras cada lectura (requiere modo_escritura)
     "filtros": {
         "respuestas_automaticas": True,
         "notificaciones_teams": True,
@@ -37,6 +41,7 @@ CONFIG_DEFECTO = {
 }
 CAMPOS = {"asunto", "remitente", "destinatarios", "cuerpo", "carpeta", "importancia", "adjuntos", "leido"}
 OPS = {"contiene", "no_contiene", "igual", "empieza", "termina", "regex"}
+NO_DESTINO = {"eliminados", "spam", "borradores", "salida", "enviados", "sistema"}  # nunca como destino
 ACCIONES = {"urgencia", "puntos", "tema", "vencimiento_dias", "mover", "ignorar", "detener"}
 
 PUERTO = 8765
@@ -68,7 +73,7 @@ def intervalo(v):
 
 
 def sanear_config(c):
-    """Acepta solo claves conocidas y tipos validos. 'modo_escritura' no existe: nada escribe en Outlook."""
+    """Acepta solo claves conocidas y tipos validos. modo_escritura y mover_auto son False salvo que el usuario los active."""
     if not isinstance(c, dict):
         raise ValueError("configuracion invalida")
     f = c.get("filtros") if isinstance(c.get("filtros"), dict) else {}
@@ -80,6 +85,8 @@ def sanear_config(c):
         "dias": entero(c.get("dias"), 90, 1, 365),
         "umbral_antiguo": entero(c.get("umbral_antiguo"), 14, 1, 365),
         "intervalo_min": intervalo(c.get("intervalo_min")),
+        "modo_escritura": bool(c.get("modo_escritura", False)),
+        "mover_auto": bool(c.get("modo_escritura", False)) and bool(c.get("mover_auto", False)),
         "filtros": {
             "respuestas_automaticas": bool(f.get("respuestas_automaticas", True)),
             "notificaciones_teams": bool(f.get("notificaciones_teams", True)),
@@ -110,6 +117,47 @@ def sanear_config(c):
     return out
 
 
+def plan_movimientos():
+    """Propuestas 'mover' de la ultima lectura, resueltas a carpetas reales (nunca eliminados/spam/borradores)."""
+    dest = {}
+    for b in leer_json(DATA / "carpetas.json", {}).get("buzones", []):
+        for c in b.get("carpetas", []):
+            if c.get("tipo") not in NO_DESTINO:
+                dest[f"{b.get('nombre')} › {c.get('ruta')}"] = (c.get("entry_id"), c.get("store_id"))
+    plan = []
+    for i in leer_json(DATA / "tareas.json", {}).get("items", []):
+        d = dest.get(i.get("mover_a") or "")
+        if d and i.get("id"):
+            plan.append({"id": i["id"], "asunto": texto(i.get("asunto"), 120), "origen": texto(i.get("carpeta_ruta"), 200),
+                         "destino_id": d[0], "destino_store": d[1], "destino": i["mover_a"]})
+    return plan[:500]
+
+
+def preparar_movimientos():
+    """Escribe el plan y devuelve cuantos movimientos hay. Solo con modo_escritura activo."""
+    if not config_actual()["modo_escritura"]:
+        return 0
+    plan = plan_movimientos()
+    if plan:
+        DATA.mkdir(exist_ok=True)
+        (DATA / "plan_mover.json").write_text(json.dumps({"movimientos": plan}, ensure_ascii=False), encoding="utf-8")
+    return len(plan)
+
+
+def marcar_movidos():
+    """Tras mover: los items pasan de 'propuesta' a 'movido_a' para no reintentarlos con ids ya obsoletos."""
+    res = leer_json(DATA / "ultimo_movimiento.json", {})
+    ids = res.get("movidos") or []
+    ids = set(ids if isinstance(ids, list) else [ids])
+    doc = leer_json(DATA / "tareas.json", None)
+    if not ids or not doc:
+        return
+    for i in doc.get("items", []):
+        if i.get("id") in ids and i.get("mover_a"):
+            i["movido_a"] = i.pop("mover_a")
+    (DATA / "tareas.json").write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+
+
 def lanzar(nombre, script):
     """Un solo trabajo a la vez. Devuelve False si ya hay uno en marcha."""
     with lock:
@@ -123,6 +171,13 @@ def lanzar(nombre, script):
                                timeout=900, encoding="utf-8", errors="replace", cwd=str(RAIZ))
             ok = p.returncode == 0
             msg = (p.stdout if ok else (p.stderr or p.stdout)).strip()[-600:]
+            if ok and nombre == "extraccion" and config_actual()["mover_auto"] and preparar_movimientos():
+                m = subprocess.run(PS + [str(RAIZ / "src" / "mover_outlook.ps1")], capture_output=True, text=True,
+                                   timeout=900, encoding="utf-8", errors="replace", cwd=str(RAIZ))
+                marcar_movidos()
+                msg += " | " + (m.stdout if m.returncode == 0 else (m.stderr or m.stdout)).strip()[-300:]
+            if ok and nombre == "mover":
+                marcar_movidos()
         except Exception as e:  # noqa: BLE001 - se informa a la pantalla
             ok, msg = False, str(e)
         with lock:
@@ -223,6 +278,14 @@ class Handler(BaseHTTPRequestHandler):
         if not self._mutar():
             return self._json({"error": "peticion no permitida"}, 403)
         ruta = self.path.split("?")[0]
+        if ruta == "/api/mover":
+            if not config_actual()["modo_escritura"]:
+                return self._json({"error": "modo escritura desactivado (actívalo en Configuración y guarda)"}, 403)
+            if not preparar_movimientos():
+                return self._json({"error": "no hay movimientos propuestos"}, 409)
+            if not lanzar("mover", "mover_outlook.ps1"):
+                return self._json({"error": "ya hay una tarea en marcha"}, 409)
+            return self._json(estado_publico(), 202)
         script = {"/api/carpetas/leer": ("carpetas", "listar_carpetas.ps1"),
                   "/api/extraer": ("extraccion", "leer_outlook.ps1")}.get(ruta)
         if not script:

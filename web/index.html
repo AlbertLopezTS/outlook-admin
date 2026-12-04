@@ -10,16 +10,18 @@
 @media (prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--tx:#e8eaed;--mut:#9aa1ab;--bd:#2d323a;--pri:#6d95ff;--pri-tx:#0b1020;
  --crit:#ef5350;--alta:#ff9800;--media:#e0b400;--baja:#9aa1ab;--ok:#66bb6a;--warn-bg:#2a2410;--warn-bd:#5c4b13}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,Segoe UI,sans-serif}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,Segoe UI,sans-serif;display:flex;min-height:100vh}
 header{background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
-.wrap{max-width:1150px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1700px;margin:0 auto;padding:0 20px}
+.content{flex:1;min-width:0}
 .bar{display:flex;align-items:center;gap:16px;height:52px}
 .logo{font-weight:700;font-size:16px}
-nav{display:flex;gap:4px}
-nav button{border:0;background:none;color:var(--mut);padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit;font-weight:600}
+nav{display:flex;flex-direction:column;gap:4px}
+nav button{text-align:left;width:100%;border:0;background:none;color:var(--mut);padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit;font-weight:600}
 nav button.on{background:var(--pri);color:var(--pri-tx)}
 .sp{flex:1}
 main{padding:18px 16px 80px}
+.banner.w{background:color-mix(in srgb,var(--crit) 12%,var(--card));border-color:var(--crit)}
 .banner{background:var(--warn-bg);border:1px solid var(--warn-bd);padding:8px 12px;border-radius:8px;margin-bottom:14px;font-size:13px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;margin-bottom:14px}
 .card h2{margin:0 0 4px;font-size:16px}
@@ -58,7 +60,7 @@ tr.it{cursor:pointer}tr.it:hover{background:color-mix(in srgb,var(--pri) 6%,tran
 .x:hover{color:var(--crit)}
 #toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:8px;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:80vw}
 #toast.on{opacity:1}
-.savebar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);padding:10px 0;z-index:6}
+.savebar{position:fixed;left:210px;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);padding:10px 0;z-index:6}
 .hello h1{margin:0 0 2px;font-size:22px}
 .pills{margin:12px 0 14px}
 .pill{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:6px 16px;cursor:pointer;font:inherit}
@@ -77,16 +79,42 @@ tr.it{cursor:pointer}tr.it:hover{background:color-mix(in srgb,var(--pri) 6%,tran
 .more{margin:8px 0}.vacio{color:var(--mut);padding:12px 0}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px;margin-bottom:14px}.grid2 .card{margin-bottom:0}
 .st2{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:6px 0 8px;color:var(--mut)}
+.side{width:210px;flex:none;position:sticky;top:0;height:100vh;background:var(--card);border-right:1px solid var(--bd);display:flex;flex-direction:column;padding:16px 10px}
+.side .logo{padding:2px 10px 16px;font-size:17px}
+.side .foot{margin-top:auto;font-size:12px;padding:8px 10px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,1fr);gap:14px;align-items:start}
+.pane{position:sticky;top:12px;max-height:calc(100vh - 28px);overflow:auto;padding:14px 16px}
+.pane .ph{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.asu{font-size:19px;margin:4px 0 10px}
+.fx{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.fx .det2{border:0;padding:6px 0 0;background:none}
+.msg{border:1px solid var(--bd);border-radius:8px;margin:8px 0;background:var(--card);overflow:hidden}
+.msg.mine{border-left:4px solid var(--pri)}
+.mh{display:flex;gap:10px;align-items:center;padding:8px 10px;cursor:pointer}
+.mh:hover{background:color-mix(in srgb,var(--pri) 5%,transparent)}
+.av{width:32px;height:32px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.mb{padding:2px 14px 14px 52px}
+.cuerpo{white-space:pre-wrap;word-break:break-word;line-height:1.5}
+.li.sel{background:color-mix(in srgb,var(--pri) 12%,transparent)}
+.chev{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:6px;padding:0 7px;cursor:pointer;font:inherit;font-size:12px;white-space:nowrap}
+.chev.on{background:var(--pri);color:var(--pri-tx);border-color:var(--pri)}
+.nestw{margin-left:26px;border-left:2px solid var(--bd)}
+.li.nest{border-left:0;padding-left:10px;background:color-mix(in srgb,var(--bd) 18%,transparent)}
+.li.nest .ic{color:var(--mut);width:18px;text-align:center}
+@media(max-width:900px){body{flex-direction:column}.side{position:static;width:auto;height:auto;flex-direction:row;align-items:center;padding:8px}
+ .side .logo{padding:0 10px}.side nav{flex-direction:row;flex:1}.side .foot{margin:0}.savebar{left:0}
+ .split{grid-template-columns:1fr}.pane{position:fixed;inset:0;z-index:20;max-height:none;border-radius:0;margin:0}}
 .err{color:var(--crit)}.mut{color:var(--mut)}
 @media(max-width:760px){.lin,.lin.a{grid-template-columns:1fr}.hide-m{display:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap bar">
+<aside class="side">
   <span class="logo">FinanceFlow</span>
-  <nav id="nav"></nav><span class="sp"></span><span id="estado" class="mut"></span>
-</div></header>
-<main class="wrap" id="app"></main>
+  <nav id="nav"></nav>
+  <div class="foot"><div id="estado" class="mut"></div></div>
+</aside>
+<div class="content"><main class="wrap" id="app"></main></div>
 <div id="toast"></div>
 
 <script>
@@ -119,13 +147,13 @@ const fmtFH=(d)=>d?new Date(d).toLocaleString('es-ES',{day:'2-digit',month:'shor
 
 /* ---------- estado ---------- */
 const S={vista:'urgentes',cfg:null,carp:{},tareas:{},job:{estado:'libre'},
-  f:{pill:'plato',tema:'',q:''},abierto:new Set(),exp:new Set(),sucio:false};
+  f:{pill:'plato',tema:'',q:''},sel:null,hilos:new Set(),msgAb:new Set(),exp:new Set(),sucio:false};
 const CAMPOS=[['asunto','Asunto'],['remitente','Remitente (nombre o correo)'],['destinatarios','Destinatarios'],['cuerpo','Cuerpo del correo'],
   ['carpeta','Carpeta'],['importancia','Importancia'],['adjuntos','Adjuntos'],['leido','Leído']];
 const OPS=[['contiene','contiene'],['no_contiene','no contiene'],['igual','es igual a'],['empieza','empieza por'],['termina','termina en'],['regex','coincide con (regex)']];
 const FIJOS={importancia:[['alta','Alta'],['normal','Normal'],['baja','Baja']],adjuntos:[['si','Sí'],['no','No']],leido:[['si','Sí'],['no','No']]};
 const ACC=[['urgencia','Marcar como urgencia…'],['tema','Asignar tema…'],['puntos','Sumar / restar puntos…'],['vencimiento_dias','Fijar vencimiento (días tras recibirlo)…'],
-  ['mover','Mover a carpeta (solo propuesta)…'],['ignorar','Ignorar este correo'],['detener','No aplicar más reglas']];
+  ['mover','Mover a carpeta…'],['ignorar','Ignorar este correo'],['detener','No aplicar más reglas']];
 const NIVELES=[['critica','Crítica'],['alta','Alta'],['media','Media'],['baja','Baja']];
 const TIPOS_CARPETA={bandeja:'Bandeja de entrada',enviados:'Enviados',eliminados:'Eliminados',spam:'Correo no deseado',borradores:'Borradores',salida:'Bandeja de salida',sistema:'Sistema'};
 const NO_REC=new Set(['eliminados','spam','borradores','salida','sistema']);
@@ -144,7 +172,7 @@ async function esperarTarea(){
 }
 function pintarEstado(){
   const e=document.getElementById('estado'),j=S.job;
-  if(j.estado==='ejecutando'){const s=Math.round(Date.now()/1000-j.inicio);e.textContent='⏳ '+(j.tarea==='carpetas'?'Leyendo carpetas':'Leyendo correos')+'… '+s+' s';e.className='mut';}
+  if(j.estado==='ejecutando'){const s=Math.round(Date.now()/1000-j.inicio);e.textContent='⏳ '+(j.tarea==='carpetas'?'Leyendo carpetas':j.tarea==='mover'?'Moviendo correos':'Leyendo correos')+'… '+s+' s';e.className='mut';}
   else if(j.estado==='error'){e.textContent='Error: '+j.mensaje.slice(0,120);e.className='err';}
   else {const g=S.tareas.generado;e.textContent=(g?'Última lectura: '+fmtFH(g):'Sin datos todavía')+(j.proxima?' · próxima '+new Date(j.proxima*1000).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}):'');e.className='mut';}
 }
@@ -159,7 +187,7 @@ async function sondear(){
 }
 async function lanzar(ruta,msgOk){
   try{
-    await api.send('POST',ruta); S.job.estado='ejecutando';S.job.inicio=Date.now()/1000;S.job.tarea=ruta.includes('carpetas')?'carpetas':'extraccion';
+    await api.send('POST',ruta); S.job.estado='ejecutando';S.job.inicio=Date.now()/1000;S.job.tarea=ruta.includes('carpetas')?'carpetas':ruta.includes('mover')?'mover':'extraccion';
     render(); const j=await esperarTarea();
     if(j.estado==='error'){toast('Error: '+j.mensaje.slice(0,160));}
     else{ [S.carp,S.tareas]=await Promise.all([api.get('/api/carpetas'),api.get('/api/tareas')]); toast(msgOk); }
@@ -175,12 +203,27 @@ const marcar=()=>{ if(!S.sucio){S.sucio=true; const b=document.getElementById('s
 /* ---------- navegación ---------- */
 function nav(){
   const n=document.getElementById('nav'); n.replaceChildren(
-    ...[['urgentes','Urgentes'],['config','Configuración']].map(([k,l])=>h('button',{class:S.vista===k?'on':'',onclick:()=>{S.vista=k;render();}},l)));
+    ...[['urgentes','📥 Urgentes'],['config','⚙️ Configuración']].map(([k,l])=>h('button',{class:S.vista===k?'on':'',onclick:()=>{S.vista=k;render();}},l)));
+}
+function bannerModo(){
+  const w=S.cfg&&S.cfg.modo_escritura;
+  return h('div',{class:'banner'+(w?' w':'')},w?'✍️ Modo escritura activado: las reglas “mover” pueden mover correos a otra carpeta. FinanceFlow nunca borra ni envía correos y anota cada movimiento en data/auditoria.log.'
+    :'🔒 Modo solo lectura: no se mueve nada. Las reglas “mover” solo muestran una propuesta; para ejecutarlas actívalo en Configuración → Modo escritura.');
+}
+async function moverAhora(){
+  if(S.sucio){toast('Guarda la configuración primero');return;}
+  const it=(S.tareas.items||[]).filter(i=>i.mover_a), NL=String.fromCharCode(10);
+  if(!it.length) return;
+  const ej=it.slice(0,5).map(i=>'• '+(i.asunto||'(sin asunto)').slice(0,60)+'  →  '+i.mover_a).join(NL);
+  const txt='Se van a MOVER '+it.length+' correos a otras carpetas de Outlook (no se borra ni se envía nada).'+NL+NL+ej+(it.length>5?NL+'… y '+(it.length-5)+' más':'')+NL+NL+'¿Continuar?';
+  if(!confirm(txt)) return;
+  await lanzar('/api/mover','Movimientos aplicados');
+  if(S.job.estado==='ok') await lanzar('/api/extraer','Datos actualizados');
 }
 function render(){
   nav(); pintarEstado();
   const app=document.getElementById('app'); app.replaceChildren(
-    h('div',{class:'banner'},'🔒 Modo solo lectura: FinanceFlow no modifica, mueve ni envía ningún correo. Las reglas de “mover” solo muestran una propuesta.'),
+    bannerModo(),
     S.vista==='urgentes'?vistaUrgentes():vistaConfig());
 }
 
@@ -199,23 +242,58 @@ function estadoTxt(i){
   if(!i.respondido){const n=Math.floor((Date.now()-new Date(i.recibido))/864e5);return [n>0?'Sin responder · hace '+n+' d':'Sin responder · hoy','m'];}
   return ['Respondido','m'];
 }
+const arr=x=>x==null?[]:Array.isArray(x)?x:[x];
+const fmtFull=d=>d?new Date(d).toLocaleString('es-ES',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+const quien=m=>m.tipo==='enviado'?'Tú':(m.de||'(desconocido)');
+const colorDe=n=>{let x=0;for(const c of String(n))x=(x*31+c.charCodeAt(0))%360;return 'hsl('+x+' 50% 42%)';};
+const resumen1=t=>(t||'').replace(/\s+/g,' ').slice(0,100);
+function abrir(i,mid){S.sel={id:i.id,msg:mid};S.msgAb=new Set([mid]);render();}
 function detalle(i){
   return h('div',{class:'det2'},
     h('div',null,h('b',null,'Por qué: '),(i.motivos||[]).join(' · ')||'sin señales'),
     i.frase_fecha?h('div',null,h('b',null,'Fecha detectada ('+i.fuente_fecha+'): '),i.frase_fecha):null,
     (i.reglas_aplicadas||[]).length?h('div',null,h('b',null,'Reglas aplicadas: '),i.reglas_aplicadas.join(', ')):null,
-    h('div',null,h('b',null,'Carpeta: '),i.carpeta_ruta||i.carpeta,' · recibido '+fmtFH(i.recibido)));
+    h('div',null,h('b',null,'Carpeta: '),i.carpeta_ruta||i.carpeta));
 }
 function tarjetaItem(i){
-  const ab=S.abierto.has(i.id), m=(i.asunto||'').match(ID_RX), [t,c]=estadoTxt(i);
-  return h('div',{class:'it2'},
-    h('div',{class:'li ub-'+i.urgencia,onclick:()=>{ab?S.abierto.delete(i.id):S.abierto.add(i.id);render();}},
-      h('span',{class:'idt u-'+i.urgencia},m?m[0].toUpperCase():NOM_U[i.urgencia]),
-      h('div',{class:'mid'},h('div',{class:'ti'},i.leido?'':'● ',i.asunto||'(sin asunto)'),
-        h('div',{class:'su'},[i.remitente,i.tema,i.respondido?'respondido':null,i.mover_a?'↪ propuesta: mover a '+i.mover_a:null].filter(Boolean).join(' · '))),
-      h('span',{class:'rt '+c},t)),
-    ab?detalle(i):null);
+  const ms=arr(i.mensajes), n=ms.length||i.mensajes_hilo||1, ab=S.hilos.has(i.id);
+  const act=mid=>S.sel&&S.sel.id===i.id&&S.sel.msg===mid;
+  const m0=(i.asunto||'').match(ID_RX), [t,c]=estadoTxt(i);
+  const fila=h('div',{class:'li ub-'+i.urgencia+(act(i.id)?' sel':''),onclick:()=>abrir(i,i.id)},
+    n>1?h('button',{class:'chev'+(ab?' on':''),title:'Mostrar / ocultar los '+n+' mensajes de la conversación',
+      onclick:e=>{e.stopPropagation();ab?S.hilos.delete(i.id):S.hilos.add(i.id);render();}},(ab?'▾ ':'▸ ')+n):null,
+    h('span',{class:'idt u-'+i.urgencia},m0?m0[0].toUpperCase():NOM_U[i.urgencia]),
+    h('div',{class:'mid'},h('div',{class:'ti'},i.leido?'':'● ',i.asunto||'(sin asunto)'),
+      h('div',{class:'su'},[i.remitente,i.tema,i.respondido?'respondido':null,i.mover_a?'↪ propuesta: mover a '+i.mover_a:null,i.movido_a?'✔ movido a '+i.movido_a:null].filter(Boolean).join(' · '))),
+    h('span',{class:'rt '+c},t));
+  const hijos=ab?h('div',{class:'nestw'},ms.filter(m=>m.id!==i.id).map(m=>
+    h('div',{class:'li nest'+(act(m.id)?' sel':''),onclick:()=>abrir(i,m.id)},
+      h('span',{class:'ic'},m.tipo==='enviado'?'➤':'↩'),
+      h('div',{class:'mid'},h('div',{class:'ti'},quien(m)),h('div',{class:'su'},resumen1(m.cuerpo))),
+      h('span',{class:'rt'},fmtFH(m.recibido))))):null;
+  return h('div',{class:'it2'},fila,hijos);
 }
+function panel(){
+  const i=(S.tareas.items||[]).find(x=>x.id===S.sel.id); if(!i){S.sel=null;return null;}
+  const ms=arr(i.mensajes), [t,c]=estadoTxt(i);
+  const lista=ms.length?ms.map(m=>{
+    const ab=S.msgAb.has(m.id);
+    return h('div',{class:'msg'+(m.tipo==='enviado'?' mine':'')},
+      h('div',{class:'mh',onclick:()=>{ab?S.msgAb.delete(m.id):S.msgAb.add(m.id);render();}},
+        h('span',{class:'av',style:'background:'+colorDe(quien(m))},(quien(m)[0]||'?').toUpperCase()),
+        h('div',{class:'mid'},h('div',{class:'ti'},quien(m)),h('div',{class:'su'},ab?'Para: '+(m.para||'—'):resumen1(m.cuerpo))),
+        h('span',{class:'rt'},fmtFH(m.recibido))),
+      ab?h('div',{class:'mb'},h('div',{class:'mut',style:'margin-bottom:8px'},fmtFull(m.recibido)+(m.adjuntos?' · 📎 '+m.adjuntos+' adjunto(s)':'')),
+        h('div',{class:'cuerpo'},m.cuerpo||'(sin texto)')):null);
+  }):[h('div',{class:'vacio'},'El contenido de este correo aún no está guardado: pulsa “Leer ahora”.')];
+  return h('div',{class:'card pane'},
+    h('div',{class:'ph'},h('button',{class:'b',onclick:()=>{S.sel=null;render();}},'✕ Cerrar'),h('span',{class:'sp'}),h('span',{class:'rt '+c},t)),
+    h('h2',{class:'asu'},i.asunto||'(sin asunto)'),
+    h('div',{class:'fx'},h('span',{class:'badge u-'+i.urgencia},NOM_U[i.urgencia]),' ',h('span',{class:'tag'},i.tema),detalle(i)),
+    ms.length>1?h('div',{class:'mut',style:'margin:6px 0'},ms.length+' mensajes en la conversación · los más recientes primero'):null,
+    lista);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.sel){S.sel=null;render();}});
 function seccion(tit,lista,clave,cls){
   const ex=S.exp.has(clave), vis=ex?lista:lista.slice(0,8);
   return h('div',{class:'card sec '+(cls||'')},h('div',{class:'sh'},tit,h('span',{class:'cnt'},lista.length)),
@@ -241,50 +319,47 @@ function vistaUrgentes(){
   const temas=[...new Set(items.map(i=>i.tema).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
   const hr=new Date().getHours(), saludo=hr<13?'Buenos días':hr<21?'Buenas tardes':'Buenas noches';
   const pill=(k,n,l)=>h('button',{class:'pill'+(f.pill===k?' on':''),onclick:()=>{f.pill=k;render();}},h('b',null,n),' '+l);
-  return h('div',null,
+  const lista=h('div',null,
     h('div',{class:'hello'},h('h1',null,saludo+' 👋'),
       h('div',{class:'mut'},new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+(t.mensajes_leidos||0)+' mensajes leídos, últimos '+(t.ventana_dias||'?')+' días')),
     h('div',{class:'row pills'},pill('plato',acc.length,'en tu plato'),pill('urg',acc.filter(esUrg).length,'urgentes'),pill('venc',acc.filter(esVenc).length,'vencidos'),
       h('span',{class:'sp'}),
       sel([['','Todos los temas'],...temas.map(x=>[x,x])],f.tema,x=>{f.tema=x;render();}),
       h('input',{type:'text',placeholder:'Buscar…',value:f.q,style:'max-width:200px',oninput:e=>{f.q=e.target.value;clearTimeout(S._qt);S._qt=setTimeout(()=>{render();const i=document.querySelector('input[placeholder=Buscar…]');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}},250);}}),
+      (S.cfg.modo_escritura&&items.some(i=>i.mover_a))?h('button',{class:'b d',disabled:S.job.estado==='ejecutando',onclick:moverAhora},'Mover '+items.filter(i=>i.mover_a).length+' correos según reglas'):null,
       h('button',{class:'b p',disabled:S.job.estado==='ejecutando',onclick:()=>lanzar('/api/extraer','Datos actualizados')},'Leer ahora')),
     (t.avisos||[]).length?h('p',{class:'err'},t.avisos.join(' · ')):null,
     seccion('Requiere tu atención',atencion,'atencion','crit'),
     h('div',{class:'grid2'},seccion('Próximos vencimientos (≤ 7 d)',proximos,'prox'),seccion('Sin responder',sinresp,'sinr')),
     temasT.length?h('div',{class:'st2'},'Por tema'):null,
     h('div',{class:'grid2'},temasT.map(([n,l])=>seccion(n,l.sort(porPuntos),'t:'+n))));
-}
-
-function filaItem(i){
-  const ab=S.abierto.has(i.id);
-  const d=i.dias_para_vencer;
-  let venc=h('span',{class:'mut'},'—');
-  if(i.fecha_limite){
-    const rel=d==null?'':d<0?` (hace ${-d} d)`:d===0?' (hoy)':` (en ${d} d)`;
-    venc=h('span',{class:'venc '+(i.estado_vencimiento==='vencido'?'v':i.estado_vencimiento==='hoy'?'h':'')},fmtF(i.fecha_limite)+rel);
-  }
-  const fila=h('tr',{class:'it',onclick:()=>{ab?S.abierto.delete(i.id):S.abierto.add(i.id);render();}},
-    h('td',null,h('span',{class:'badge u-'+i.urgencia},({critica:'Crítica',alta:'Alta',media:'Media',baja:'Baja'})[i.urgencia]),i.respondido?h('div',{class:'tag',style:'margin-top:4px'},'respondido'):null),
-    h('td',null,(i.leido?'':'● '),i.asunto||'(sin asunto)',i.mensajes_hilo>1?h('span',{class:'tag',style:'margin-left:6px'},i.mensajes_hilo+' msj'):null,
-      i.mover_a?h('div',{class:'tag',style:'margin-top:4px',title:'No se ha movido nada: modo solo lectura'},'↪ propuesta: mover a '+i.mover_a):null),
-    h('td',{class:'hide-m'},h('span',{class:'tag'},i.tema)),h('td',{class:'hide-m'},i.remitente),h('td',null,venc),h('td',{class:'hide-m mut'},fmtFH(i.recibido)));
-  if(!ab) return [fila];
-  return [fila,h('tr',{class:'det'},h('td',{colspan:6},
-    h('div',null,h('b',null,'Por qué: '),(i.motivos||[]).join(' · ')||'sin señales'),
-    i.frase_fecha?h('div',null,h('b',null,'Fecha detectada ('+i.fuente_fecha+'): '),i.frase_fecha):null,
-    (i.reglas_aplicadas||[]).length?h('div',null,h('b',null,'Reglas aplicadas: '),i.reglas_aplicadas.join(', ')):null,
-    h('div',null,h('b',null,'Carpeta: '),i.carpeta_ruta||i.carpeta)))];
+  const p=S.sel?panel():null;
+  return p?h('div',{class:'split'},lista,p):lista;
 }
 
 /* ---------- vista Configuración ---------- */
 function vistaConfig(){
   const c=S.cfg;
-  return h('div',null, cardCarpetas(c), cardAjustes(c), cardReglas(c),
+  return h('div',null, cardCuenta(), cardEscritura(c), cardCarpetas(c), cardAjustes(c), cardReglas(c),
     h('div',{class:'savebar'},h('div',{class:'wrap row'},
       h('span',{class:'mut'},S.sucio?'Hay cambios sin guardar':'Todo guardado'),h('span',{class:'sp'}),
       h('button',{class:'b',id:'sv',disabled:!S.sucio,onclick:guardar},'Guardar'),
       h('button',{class:'b p',disabled:S.job.estado==='ejecutando',onclick:async()=>{ if(await guardar()){S.vista='urgentes';lanzar('/api/extraer','Datos actualizados');} }},'Guardar y actualizar'))));
+}
+function cardEscritura(c){
+  return h('div',{class:'card'},h('h2',null,'Modo escritura (mover correos)'),
+    h('p',{class:'sub'},'Por defecto FinanceFlow solo lee. Si lo activas, las reglas con la acción “Mover a carpeta” moverán correos de verdad. Solo mueve: nunca borra ni envía, no usa Eliminados, Spam ni Borradores como destino y anota cada movimiento en data/auditoria.log. Un correo movido se puede devolver a mano desde Outlook.'),
+    h('label',{class:'row'},h('input',{type:'checkbox',checked:!!c.modo_escritura,onchange:e=>{c.modo_escritura=e.target.checked;if(!c.modo_escritura)c.mover_auto=false;marcar();render();}}),'Permitir que las reglas muevan correos'),
+    h('label',{class:'row',style:'margin-top:6px'},h('input',{type:'checkbox',checked:!!c.mover_auto,disabled:!c.modo_escritura,onchange:e=>{c.mover_auto=e.target.checked;marcar();}}),
+      'Moverlos automáticamente tras cada lectura (si no, pulsas “Mover N correos” en Urgentes y confirmas)'));
+}
+function cardCuenta(){
+  const bz=S.carp.buzones||[];
+  return h('div',{class:'card'},h('h2',null,'Cuenta de Outlook'),
+    h('p',{class:'sub'},'FinanceFlow lee el Outlook clásico que ya tienes abierto, con tu sesión. No pide ni guarda usuario ni contraseña: el proyecto no almacena credenciales.'),
+    bz.length?bz.map(b=>h('div',{class:'row'},h('b',null,b.nombre),h('span',{class:'tag'},b.tipo||''),h('span',{class:'mut'},(b.carpetas||[]).length+' carpetas'))):
+      h('p',{class:'mut'},'Pulsa “Leer carpetas de Outlook” (abajo) para ver las cuentas conectadas.'),
+    h('p',{class:'mut',style:'margin:8px 0 0'},'Para cambiar de cuenta, cámbiala en Outlook (Archivo → Configuración de la cuenta) y vuelve a leer las carpetas.'));
 }
 function cardCarpetas(c){
   const sel_=new Set(c.carpetas.map(x=>x.entry_id)), bz=S.carp.buzones||[];
@@ -336,7 +411,7 @@ const EJEMPLOS=[
   ['Correo de un remitente → urgente',{nombre:'Remitente importante',operador:'todas',condiciones:[{campo:'remitente',op:'contiene',valor:'nombre@empresa.com'}],acciones:[{tipo:'urgencia',valor:'alta'}]}],
   ['Asunto con “factura” → tema Facturación',{nombre:'Facturas',operador:'cualquiera',condiciones:[{campo:'asunto',op:'contiene',valor:'factura;invoice'}],acciones:[{tipo:'tema',valor:'Facturación'}]}],
   ['Newsletters → ignorar',{nombre:'Ignorar boletines',operador:'cualquiera',condiciones:[{campo:'asunto',op:'contiene',valor:'newsletter;boletín'}],acciones:[{tipo:'ignorar',valor:''}]}],
-  ['Contiene “pago” → mover a carpeta (propuesta)',{nombre:'Pagos a su carpeta',operador:'todas',condiciones:[{campo:'asunto',op:'contiene',valor:'pago;remesa'}],acciones:[{tipo:'mover',valor:''}]}],
+  ['Contiene “pago” → mover a carpeta',{nombre:'Pagos a su carpeta',operador:'todas',condiciones:[{campo:'asunto',op:'contiene',valor:'pago;remesa'}],acciones:[{tipo:'mover',valor:''}]}],
 ];
 function cardReglas(c){
   const rs=c.reglas, conteo=(S.tareas.resumen||{}).reglas||{};
@@ -373,7 +448,7 @@ function cardReglas(c){
         h('button',{class:'x',title:'Quitar acción',onclick:()=>{r.acciones.splice(j,1);marcar();render();}},'✕'));
     }),
     h('div',{class:'row'},h('button',{class:'b',onclick:()=>{r.acciones.push({tipo:'urgencia',valor:'alta'});marcar();render();}},'+ acción'),
-      r.acciones.some(a=>a.tipo==='mover')?h('span',{class:'mut'},'“Mover” solo se muestra como propuesta en Urgentes; no se mueve ningún correo.'):null));
+      r.acciones.some(a=>a.tipo==='mover')?h('span',{class:'mut'},S.cfg.modo_escritura?'Con el modo escritura activo, este correo se moverá al aplicar los movimientos.':'Modo solo lectura: “Mover” se muestra como propuesta. Actívalo en Configuración → Modo escritura.'):null));
   return h('div',{class:'card'},h('h2',null,'3 · Reglas'),
     h('p',{class:'sub'},'Se evalúan en orden, de arriba abajo. Sin distinguir mayúsculas. En “texto” puedes poner varias opciones separadas por “;”.'),
     rs.length?rs.map(tarjeta):h('p',{class:'mut'},'Aún no hay reglas.'),

@@ -1,7 +1,7 @@
 # FinanceFlow - extractor de SOLO LECTURA (Outlook clasico, COM).
 # Uso: powershell.exe -NoProfile -STA -File src\leer_outlook.ps1 [-Dias 90] [-Salida ruta.json] [-Config ruta.json]
 # Lee data\config.json (carpetas elegidas, reglas y filtros). Sin configuracion: solo la bandeja de entrada.
-# No modifica, mueve ni envia nada. No guarda el cuerpo de los correos: solo campos derivados.
+# No modifica, mueve ni envia nada. Guarda en data\ (local, fuera de git) el texto de los mensajes de los hilos mostrados, para leerlos en pantalla.
 # La accion de regla 'mover' solo genera una PROPUESTA (campo mover_a); nunca mueve nada.
 # Nota: ASCII a proposito (PowerShell 5.1 lee .ps1 sin BOM como ANSI); '.' = vocal acentuada.
 param([int]$Dias = 0, [string]$Salida, [string]$Config)
@@ -139,6 +139,7 @@ $ventana = $Dias   # OJO: PowerShell no distingue mayusculas; $dias (dias hasta 
 
 # --- Indice de enviados (carpeta por defecto, NO por nombre) para saber que hilos ya se respondieron ---
 $enviados = @{}
+$envObjs = @{}   # referencias a tus enviados por hilo: el cuerpo solo se lee de los hilos que acaban en pantalla
 $sentItems = $ns.GetDefaultFolder(5).Items   # olFolderSentMail
 $sentItems.Sort('[SentOn]', $true)
 $desdeEnv = $hoy.AddDays(-($Dias + 30)).ToString('g')
@@ -147,6 +148,15 @@ foreach ($s in $sentItems.Restrict("[SentOn] >= '$desdeEnv'")) {
   $k = [string]$s.ConversationID
   $t = $s.SentOn.ToString('s')
   if (-not $enviados[$k] -or $t -gt $enviados[$k]) { $enviados[$k] = $t }
+  if (-not $envObjs.ContainsKey($k)) { $envObjs[$k] = New-Object System.Collections.Generic.List[object] }
+  $envObjs[$k].Add($s)
+}
+function CuerpoLimpio($b) {
+  $b = [string]$b
+  if ($b.Length -gt 6000) { $b = $b.Substring(0, 6000) }
+  $c = [regex]::Match($b, '(?im)^\s*(De|From|Enviado\s+el|Sent|-{3,}\s*(Original|Mensaje))\b.*$')
+  if ($c.Success -and $c.Index -gt 0) { $b = $b.Substring(0, $c.Index) }
+  return $b.Trim()
 }
 
 # ---------- Lectura ----------
@@ -260,6 +270,9 @@ foreach ($folder in $fuentes) {
 
     $res.Add([pscustomobject][ordered]@{
       id = $m.EntryID
+      cuerpo = $body.Trim()
+      para = ([string]$m.To)
+      nadj = [int]$m.Attachments.Count
       carpeta = [string]$folder.Name
       carpeta_ruta = $ruta
       asunto = $asunto
@@ -294,6 +307,11 @@ foreach ($r in $res) {
   $nConv[$r.conv] = 1 + [int]$nConv[$r.conv]
   if (-not $ultimoConv[$r.conv] -or $r.recibido -gt $ultimoConv[$r.conv]) { $ultimoConv[$r.conv] = $r.recibido }
 }
+$porConv = @{}
+foreach ($r in $res) {
+  if (-not $porConv.ContainsKey($r.conv)) { $porConv[$r.conv] = New-Object System.Collections.Generic.List[object] }
+  $porConv[$r.conv].Add($r)
+}
 $grupos = $res | Group-Object { if ($_.fecha_limite -and -not $_.relativa -and $_.fuente_fecha -eq 'texto') { $_.remitente + '|' + $_.fecha_limite } else { $_.conv } }
 $final = New-Object System.Collections.Generic.List[object]
 foreach ($g in $grupos) {
@@ -313,10 +331,25 @@ foreach ($g in $grupos) {
   }
   Recalc $rep
   $rep.accionable = ($rep.estado_vencimiento -in 'vencido', 'hoy', 'proximo') -or ($rep.urgencia -ne 'baja')
-  $rep | Add-Member -NotePropertyName mensajes_hilo -NotePropertyValue ([int]$nConv[$rep.conv])
+  # Mensajes del hilo (recibidos + tus respuestas enviadas) para mostrarlos anidados, mas recientes primero.
+  $msgs = New-Object System.Collections.Generic.List[object]
+  foreach ($x in $porConv[$rep.conv]) {
+    $msgs.Add([pscustomobject][ordered]@{ id = $x.id; tipo = 'recibido'; de = $x.remitente; para = $x.para; recibido = $x.recibido; asunto = $x.asunto; leido = $x.leido; adjuntos = $x.nadj; cuerpo = $x.cuerpo })
+  }
+  if ($envObjs.ContainsKey($rep.conv)) {
+    $nEnv = 0
+    foreach ($se in $envObjs[$rep.conv]) {
+      if ($nEnv -ge 10) { break }
+      $nEnv++
+      $msgs.Add([pscustomobject][ordered]@{ id = [string]$se.EntryID; tipo = 'enviado'; de = 'Yo'; para = [string]$se.To; recibido = $se.SentOn.ToString('s'); asunto = [string]$se.Subject; leido = $true; adjuntos = [int]$se.Attachments.Count; cuerpo = (CuerpoLimpio $se.Body) })
+    }
+  }
+  $mensajes = @($msgs | Sort-Object recibido -Descending | Select-Object -First 40)
+  $rep | Add-Member -NotePropertyName mensajes_hilo -NotePropertyValue $mensajes.Count
   $rep | Add-Member -NotePropertyName hilo_continua -NotePropertyValue $hiloCont
   $rep | Add-Member -NotePropertyName agrupados -NotePropertyValue $g.Count
-  $final.Add(($rep | Select-Object * -ExcludeProperty conv, relativa, forz))
+  $rep | Add-Member -NotePropertyName mensajes -NotePropertyValue $mensajes
+  $final.Add(($rep | Select-Object * -ExcludeProperty conv, relativa, forz, cuerpo, para, nadj))
 }
 $res = $final
 
@@ -340,5 +373,5 @@ $doc = [ordered]@{
   items = @($ordenado)
 }
 New-Item -ItemType Directory -Force -Path (Split-Path $Salida) | Out-Null
-[IO.File]::WriteAllText($Salida, ($doc | ConvertTo-Json -Depth 5), (New-Object Text.UTF8Encoding $false))
+[IO.File]::WriteAllText($Salida, ($doc | ConvertTo-Json -Depth 7), (New-Object Text.UTF8Encoding $false))
 Write-Output ("OK: {0} mensajes -> {1} items -> {2}" -f $leidos, $res.Count, (Resolve-Path $Salida))
