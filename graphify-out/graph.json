@@ -473,6 +473,30 @@
       "source_location": "L36"
     },
     {
+      "id": "readme",
+      "label": "README.md",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "README.md",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "readme.md",
+      "source_file": "README.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "readme_financeflow_solo_lectura",
+      "label": "FinanceFlow (solo lectura)",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "README.md",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "financeflow (solo lectura)",
+      "source_file": "README.md",
+      "source_location": "L1"
+    },
+    {
       "id": "docs_analisis_funcional_tecnico_1_1_aclaraci\u00f3n_clave",
       "label": "1.1 Aclaraci\u00f3n clave",
       "_origin": "ast",
@@ -1495,6 +1519,17 @@
       "weight": 1.0
     },
     {
+      "source": "readme",
+      "target": "readme_financeflow_solo_lectura",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
       "source": "src_iniciar",
       "target": "src_iniciar_vivo",
       "relation": "contains",
@@ -1903,5 +1938,6 @@
       "weight": 1.0
     }
   ],
-  "hyperedges": []
+  "hyperedges": [],
+  "built_at_commit": "d81a95e0bc55eb4ee41714d18df0def7d8f388c6"
 }

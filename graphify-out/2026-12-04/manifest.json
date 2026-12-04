@@ -24,15 +24,27 @@
     "semantic_hash": ""
   },
   "src/servidor.py": {
-    "mtime": 1796379969.7052546,
-    "seen": 1796380859.213921,
-    "ast_hash": "d3a317b8bf6bfa95a802d852cbabc6e5",
+    "mtime": 1796381465.5165899,
+    "seen": 1796381784.9877155,
+    "ast_hash": "99183cca985bb87e71e4e60f03949d38",
     "semantic_hash": ""
   },
   "web/index.html": {
-    "mtime": 1796380700.4676428,
-    "seen": 1796380859.2139285,
-    "ast_hash": "276b9798c7d99afe56edad609f88fd9e",
+    "mtime": 1796381482.7412438,
+    "seen": 1796381784.9877234,
+    "ast_hash": "8ca49e22bedda9b56b1785f3929e37fd",
+    "semantic_hash": ""
+  },
+  "src/iniciar.ps1": {
+    "mtime": 1796381704.2497008,
+    "seen": 1796381784.987701,
+    "ast_hash": "809eb88bfde9327b6b613631127f96b9",
+    "semantic_hash": ""
+  },
+  ".claude/commands/outlook-admin.md": {
+    "mtime": 1796381521.583067,
+    "seen": 1796381784.9877174,
+    "ast_hash": "9c2f7fc119cb3c8050b7e98188913905",
     "semantic_hash": ""
   }
 }

@@ -14,7 +14,7 @@
       "file_type": "code",
       "norm_label": "handler",
       "source_file": "src/servidor.py",
-      "source_location": "L128"
+      "source_location": "L159"
     },
     {
       "id": "src_servidor_handler_do_get",
@@ -26,7 +26,7 @@
       "file_type": "code",
       "norm_label": ".do_get()",
       "source_file": "src/servidor.py",
-      "source_location": "L153"
+      "source_location": "L184"
     },
     {
       "id": "src_servidor_handler_do_post",
@@ -38,7 +38,7 @@
       "file_type": "code",
       "norm_label": ".do_post()",
       "source_file": "src/servidor.py",
-      "source_location": "L191"
+      "source_location": "L222"
     },
     {
       "id": "src_servidor_handler_do_put",
@@ -50,7 +50,7 @@
       "file_type": "code",
       "norm_label": ".do_put()",
       "source_file": "src/servidor.py",
-      "source_location": "L173"
+      "source_location": "L204"
     },
     {
       "id": "src_servidor_handler_enviar",
@@ -62,7 +62,7 @@
       "file_type": "code",
       "norm_label": "._enviar()",
       "source_file": "src/servidor.py",
-      "source_location": "L137"
+      "source_location": "L168"
     },
     {
       "id": "src_servidor_handler_host_ok",
@@ -74,7 +74,7 @@
       "file_type": "code",
       "norm_label": "._host_ok()",
       "source_file": "src/servidor.py",
-      "source_location": "L134"
+      "source_location": "L165"
     },
     {
       "id": "src_servidor_handler_json",
@@ -86,7 +86,7 @@
       "file_type": "code",
       "norm_label": "._json()",
       "source_file": "src/servidor.py",
-      "source_location": "L150"
+      "source_location": "L181"
     },
     {
       "id": "src_servidor_handler_log_message",
@@ -98,7 +98,7 @@
       "file_type": "code",
       "norm_label": ".log_message()",
       "source_file": "src/servidor.py",
-      "source_location": "L131"
+      "source_location": "L162"
     },
     {
       "id": "src_servidor_handler_mutar",
@@ -110,7 +110,19 @@
       "file_type": "code",
       "norm_label": "._mutar()",
       "source_file": "src/servidor.py",
-      "source_location": "L169"
+      "source_location": "L200"
+    },
+    {
+      "id": "src_servidor_config_actual",
+      "label": "config_actual()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "servidor.py",
+      "file_type": "code",
+      "norm_label": "config_actual()",
+      "source_file": "src/servidor.py",
+      "source_location": "L137"
     },
     {
       "id": "src_servidor_entero",
@@ -122,7 +134,31 @@
       "file_type": "code",
       "norm_label": "entero()",
       "source_file": "src/servidor.py",
-      "source_location": "L57"
+      "source_location": "L58"
+    },
+    {
+      "id": "src_servidor_estado_publico",
+      "label": "estado_publico()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "servidor.py",
+      "file_type": "code",
+      "norm_label": "estado_publico()",
+      "source_file": "src/servidor.py",
+      "source_location": "L141"
+    },
+    {
+      "id": "src_servidor_intervalo",
+      "label": "intervalo()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "servidor.py",
+      "file_type": "code",
+      "norm_label": "intervalo()",
+      "source_file": "src/servidor.py",
+      "source_location": "L65"
     },
     {
       "id": "src_servidor_lanzar",
@@ -134,7 +170,7 @@
       "file_type": "code",
       "norm_label": "lanzar()",
       "source_file": "src/servidor.py",
-      "source_location": "L106"
+      "source_location": "L113"
     },
     {
       "id": "src_servidor_leer_json",
@@ -146,7 +182,7 @@
       "file_type": "code",
       "norm_label": "leer_json()",
       "source_file": "src/servidor.py",
-      "source_location": "L46"
+      "source_location": "L47"
     },
     {
       "id": "src_servidor_main",
@@ -158,7 +194,19 @@
       "file_type": "code",
       "norm_label": "main()",
       "source_file": "src/servidor.py",
-      "source_location": "L204"
+      "source_location": "L235"
+    },
+    {
+      "id": "src_servidor_planificador",
+      "label": "planificador()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "servidor.py",
+      "file_type": "code",
+      "norm_label": "planificador()",
+      "source_file": "src/servidor.py",
+      "source_location": "L147"
     },
     {
       "id": "src_servidor_sanear_config",
@@ -170,7 +218,7 @@
       "file_type": "code",
       "norm_label": "sanear_config()",
       "source_file": "src/servidor.py",
-      "source_location": "L64"
+      "source_location": "L70"
     },
     {
       "id": "src_servidor_texto",
@@ -182,7 +230,7 @@
       "file_type": "code",
       "norm_label": "texto()",
       "source_file": "src/servidor.py",
-      "source_location": "L53"
+      "source_location": "L54"
     },
     {
       "id": "docs_analisis_funcional_tecnico",
@@ -699,7 +747,7 @@
       "source_location": "L1"
     },
     {
-      "id": "src_servidor_rationale_107",
+      "id": "src_servidor_rationale_114",
       "label": "Un solo trabajo a la vez. Devuelve False si ya hay uno en marcha.",
       "_origin": "ast",
       "community": 6,
@@ -707,10 +755,21 @@
       "file_type": "rationale",
       "norm_label": "un solo trabajo a la vez. devuelve false si ya hay uno en marcha.",
       "source_file": "src/servidor.py",
-      "source_location": "L107"
+      "source_location": "L114"
     },
     {
-      "id": "src_servidor_rationale_65",
+      "id": "src_servidor_rationale_148",
+      "label": "Lee el buzon al arrancar y despues cada intervalo_min. Sin LLM: coste de tokens\u2026",
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "servidor.py",
+      "file_type": "rationale",
+      "norm_label": "lee el buzon al arrancar y despues cada intervalo_min. sin llm: coste de tokens...",
+      "source_file": "src/servidor.py",
+      "source_location": "L148"
+    },
+    {
+      "id": "src_servidor_rationale_71",
       "label": "Acepta solo claves conocidas y tipos validos. 'modo_escritura' no existe: nada\u2026",
       "_origin": "ast",
       "community": 6,
@@ -718,7 +777,7 @@
       "file_type": "rationale",
       "norm_label": "acepta solo claves conocidas y tipos validos. 'modo_escritura' no existe: nada...",
       "source_file": "src/servidor.py",
-      "source_location": "L65"
+      "source_location": "L71"
     },
     {
       "id": "src_listar_carpetas",
@@ -741,9 +800,85 @@
       "norm_label": "walk()",
       "source_file": "src/listar_carpetas.ps1",
       "source_location": "L16"
+    },
+    {
+      "id": "src_iniciar",
+      "label": "iniciar.ps1",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "iniciar.ps1",
+      "file_type": "code",
+      "norm_label": "iniciar.ps1",
+      "source_file": "src/iniciar.ps1",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_iniciar_vivo",
+      "label": "Vivo()",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "iniciar.ps1",
+      "file_type": "code",
+      "norm_label": "vivo()",
+      "source_file": "src/iniciar.ps1",
+      "source_location": "L8"
+    },
+    {
+      "id": "claude_commands_outlook_admin",
+      "label": "outlook-admin.md",
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "outlook-admin.md",
+      "file_type": "document",
+      "frontmatter": {
+        "description": "Abre FinanceFlow en local y empieza a leer Outlook",
+        "allowed-tools": "Bash(powershell:*)",
+        "model": "haiku",
+        "disable-model-invocation": "true"
+      },
+      "node_kind": "page",
+      "norm_label": "outlook-admin.md",
+      "source_file": ".claude/commands/outlook-admin.md",
+      "source_location": "L1"
     }
   ],
   "links": [
+    {
+      "source": "src_servidor_config_actual",
+      "target": "src_servidor_leer_json",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/servidor.py",
+      "source_location": "L138",
+      "weight": 1.0
+    },
+    {
+      "source": "src_servidor_config_actual",
+      "target": "src_servidor_sanear_config",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/servidor.py",
+      "source_location": "L138",
+      "weight": 1.0
+    },
+    {
+      "source": "src_servidor_estado_publico",
+      "target": "src_servidor_config_actual",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/servidor.py",
+      "source_location": "L142",
+      "weight": 1.0
+    },
     {
       "source": "src_servidor_handler_do_get",
       "target": "src_servidor_handler_host_ok",
@@ -753,7 +888,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/servidor.py",
-      "source_location": "L154",
+      "source_location": "L185",
       "weight": 1.0
     },
     {
@@ -765,7 +900,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/servidor.py",
-      "source_location": "L155",
+      "source_location": "L186",
       "weight": 1.0
     },
     {
@@ -777,7 +912,31 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/servidor.py",
-      "source_location": "L158",
+      "source_location": "L189",
+      "weight": 1.0
+    },
+    {
+      "source": "src_servidor_handler_do_get",
+      "target": "src_servidor_estado_publico",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/servidor.py",
+      "source_location": "L191",
+      "weight": 1.0
+    },
+    {
+      "source": "src_servidor_handler_do_get",
+      "target": "src_servidor_config_actual",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/servidor.py",
+      "source_location": "L193",
       "weight": 1.0
     },
     {
@@ -789,19 +948,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/servidor.py",
-      "source_location": "L162",
-      "weight": 1.0
-    },
-    {
-      "source": "src_servidor_handler_do_get",
-      "target": "src_servidor_sanear_config",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/servidor.py",
-      "source_location": "L162",
+      "source_location": "L195",
       "weight": 1.0
     },
     {
@@ -813,7 +960,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/servidor.py",
-      "source_location": "L192",
+      "source_location": "L223",
       "weight": 1.0
     },
     {
@@ -825,7 +972,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/servidor.py",
-      "source_location": "L193",
+      "source_location": "L224",
       "weight": 1.0
     },
     {
@@ -837,7 +984,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/servidor.py",
-      "source_location": "L199",
+      "source_location": "L230",
+      "weight": 1.0
+    },
+    {
+      "source": "src_servidor_handler_do_post",
+      "target": "src_servidor_estado_publico",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/servidor.py",
+      "source_location": "L232",
       "weight": 1.0
     },
     {
@@ -849,7 +1008,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/servidor.py",
-      "source_location": "L174",
+      "source_location": "L205",
       "weight": 1.0
     },
     {
@@ -861,7 +1020,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/servidor.py",
-      "source_location": "L175",
+      "source_location": "L206",
       "weight": 1.0
     },
     {
@@ -873,7 +1032,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/servidor.py",
-      "source_location": "L182",
+      "source_location": "L213",
       "weight": 1.0
     },
     {
@@ -885,7 +1044,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/servidor.py",
-      "source_location": "L151",
+      "source_location": "L182",
       "weight": 1.0
     },
     {
@@ -897,7 +1056,43 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/servidor.py",
-      "source_location": "L171",
+      "source_location": "L202",
+      "weight": 1.0
+    },
+    {
+      "source": "src_servidor_intervalo",
+      "target": "src_servidor_entero",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/servidor.py",
+      "source_location": "L66",
+      "weight": 1.0
+    },
+    {
+      "source": "src_servidor_planificador",
+      "target": "src_servidor_lanzar",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/servidor.py",
+      "source_location": "L150",
+      "weight": 1.0
+    },
+    {
+      "source": "src_servidor_planificador",
+      "target": "src_servidor_config_actual",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/servidor.py",
+      "source_location": "L153",
       "weight": 1.0
     },
     {
@@ -909,7 +1104,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/servidor.py",
-      "source_location": "L71",
+      "source_location": "L77",
       "weight": 1.0
     },
     {
@@ -921,7 +1116,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/servidor.py",
-      "source_location": "L74",
+      "source_location": "L80",
+      "weight": 1.0
+    },
+    {
+      "source": "src_servidor_sanear_config",
+      "target": "src_servidor_intervalo",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/servidor.py",
+      "source_location": "L82",
       "weight": 1.0
     },
     {
@@ -1288,6 +1495,17 @@
       "weight": 1.0
     },
     {
+      "source": "src_iniciar",
+      "target": "src_iniciar_vivo",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/iniciar.ps1",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
       "source": "src_leer_outlook",
       "target": "src_leer_outlook_cumple",
       "relation": "contains",
@@ -1416,7 +1634,40 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/servidor.py",
-      "source_location": "L106",
+      "source_location": "L113",
+      "weight": 1.0
+    },
+    {
+      "source": "src_servidor",
+      "target": "src_servidor_config_actual",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/servidor.py",
+      "source_location": "L137",
+      "weight": 1.0
+    },
+    {
+      "source": "src_servidor",
+      "target": "src_servidor_estado_publico",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/servidor.py",
+      "source_location": "L141",
+      "weight": 1.0
+    },
+    {
+      "source": "src_servidor",
+      "target": "src_servidor_planificador",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/servidor.py",
+      "source_location": "L147",
       "weight": 1.0
     },
     {
@@ -1427,7 +1678,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/servidor.py",
-      "source_location": "L128",
+      "source_location": "L159",
       "weight": 1.0
     },
     {
@@ -1438,7 +1689,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/servidor.py",
-      "source_location": "L204",
+      "source_location": "L235",
       "weight": 1.0
     },
     {
@@ -1449,7 +1700,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/servidor.py",
-      "source_location": "L46",
+      "source_location": "L47",
       "weight": 1.0
     },
     {
@@ -1460,7 +1711,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/servidor.py",
-      "source_location": "L53",
+      "source_location": "L54",
       "weight": 1.0
     },
     {
@@ -1471,7 +1722,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/servidor.py",
-      "source_location": "L57",
+      "source_location": "L58",
+      "weight": 1.0
+    },
+    {
+      "source": "src_servidor",
+      "target": "src_servidor_intervalo",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/servidor.py",
+      "source_location": "L65",
       "weight": 1.0
     },
     {
@@ -1482,7 +1744,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/servidor.py",
-      "source_location": "L64",
+      "source_location": "L70",
       "weight": 1.0
     },
     {
@@ -1493,7 +1755,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/servidor.py",
-      "source_location": "L128",
+      "source_location": "L159",
       "weight": 1.0
     },
     {
@@ -1504,7 +1766,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/servidor.py",
-      "source_location": "L131",
+      "source_location": "L162",
       "weight": 1.0
     },
     {
@@ -1515,7 +1777,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/servidor.py",
-      "source_location": "L134",
+      "source_location": "L165",
       "weight": 1.0
     },
     {
@@ -1526,7 +1788,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/servidor.py",
-      "source_location": "L137",
+      "source_location": "L168",
       "weight": 1.0
     },
     {
@@ -1537,7 +1799,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/servidor.py",
-      "source_location": "L150",
+      "source_location": "L181",
       "weight": 1.0
     },
     {
@@ -1548,7 +1810,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/servidor.py",
-      "source_location": "L153",
+      "source_location": "L184",
       "weight": 1.0
     },
     {
@@ -1559,7 +1821,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/servidor.py",
-      "source_location": "L169",
+      "source_location": "L200",
       "weight": 1.0
     },
     {
@@ -1570,7 +1832,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/servidor.py",
-      "source_location": "L173",
+      "source_location": "L204",
       "weight": 1.0
     },
     {
@@ -1581,7 +1843,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/servidor.py",
-      "source_location": "L191",
+      "source_location": "L222",
       "weight": 1.0
     },
     {
@@ -1596,25 +1858,48 @@
       "weight": 1.0
     },
     {
-      "source": "src_servidor_rationale_107",
+      "source": "src_servidor_rationale_114",
       "target": "src_servidor_lanzar",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/servidor.py",
-      "source_location": "L107",
+      "source_location": "L114",
       "weight": 1.0
     },
     {
-      "source": "src_servidor_rationale_65",
+      "source": "src_servidor_rationale_148",
+      "target": "src_servidor_planificador",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/servidor.py",
+      "source_location": "L148",
+      "weight": 1.0
+    },
+    {
+      "source": "src_servidor_rationale_71",
       "target": "src_servidor_sanear_config",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/servidor.py",
-      "source_location": "L65",
+      "source_location": "L71",
+      "weight": 1.0
+    },
+    {
+      "source": "src_servidor_main",
+      "target": "src_servidor_planificador",
+      "relation": "indirect_call",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "argument",
+      "source_file": "src/servidor.py",
+      "source_location": "L243",
       "weight": 1.0
     }
   ],

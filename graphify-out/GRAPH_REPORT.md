@@ -1,13 +1,18 @@
 # Graph Report - outlook-admin  (2026-12-04)
 
 ## Corpus Check
-- 7 files · ~8,116 words
+- 8 files · ~8,355 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 71 nodes · 94 edges · 10 communities (6 shown, 1 thin omitted)
+- 73 nodes · 95 edges · 11 communities (6 shown, 2 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 1 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
+
+## Graph Freshness
+- Built from commit: `d81a95e0`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - FinanceFlow — Análisis funcional y técnico (fase 0)
@@ -17,6 +22,7 @@
 - Handler
 - leer_outlook.ps1
 - servidor.py
+- README.md
 
 ## God Nodes (most connected - your core abstractions)
 1. `FinanceFlow — Análisis funcional y técnico (fase 0)` - 12 edges
@@ -36,7 +42,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (10 total, 1 thin omitted)
+## Communities (11 total, 2 thin omitted)
 
 ### Community 0 - "FinanceFlow — Análisis funcional y técnico (fase 0)"
 Cohesion: 0.15
@@ -63,18 +69,18 @@ Cohesion: 0.23
 Nodes (14): config_actual(), entero(), estado_publico(), intervalo(), lanzar(), leer_json(), main(), planificador() (+6 more)
 
 ## Knowledge Gaps
-- **23 isolated node(s):** `Objetivo`, `Funcionalidades principales`, `Gestión de tareas`, `Seguridad`, `Metodología` (+18 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 39 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **24 isolated node(s):** `Objetivo`, `Funcionalidades principales`, `Gestión de tareas`, `Seguridad`, `Metodología` (+19 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 41 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `FinanceFlow — Análisis funcional y técnico (fase 0)` connect `FinanceFlow — Análisis funcional y técnico (fase 0)` to `1. Conexión a Outlook sin API keys`, `3. Cómo analizar los correos`?**
-  _High betweenness centrality (0.086) - this node is a cross-community bridge._
+  _High betweenness centrality (0.081) - this node is a cross-community bridge._
 - **Why does `Handler` connect `Handler` to `servidor.py`?**
-  _High betweenness centrality (0.037) - this node is a cross-community bridge._
+  _High betweenness centrality (0.035) - this node is a cross-community bridge._
 - **Why does `1. Conexión a Outlook sin API keys` connect `1. Conexión a Outlook sin API keys` to `FinanceFlow — Análisis funcional y técnico (fase 0)`?**
-  _High betweenness centrality (0.032) - this node is a cross-community bridge._
+  _High betweenness centrality (0.031) - this node is a cross-community bridge._
 - **What connects `Objetivo`, `Funcionalidades principales`, `Gestión de tareas` to the rest of the system?**
-  _23 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _24 weakly-connected nodes found - possible documentation gaps or missing edges._
